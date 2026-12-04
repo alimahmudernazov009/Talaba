@@ -1,0 +1,24 @@
+{
+  "name": "talaba-plus",
+  "private": true,
+  "packageManager": "pnpm@9.15.5",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @talaba/web --filter @talaba/api dev",
+    "build": "pnpm --filter @talaba/shared build && pnpm --filter @talaba/api build && pnpm --filter @talaba/web build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @talaba/api prisma:generate",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @talaba/api prisma:migrate",
+    "db:seed": "dotenv -e .env -- pnpm --filter @talaba/api prisma:seed",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^8.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "prettier": "^3.4.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md,yml,yaml,css}": "prettier --write"
+  }
+}
