@@ -4,7 +4,7 @@ const navigation = [
   ["Bo‘limlar", "/#sections"],
   ["Kurslar", "/courses"],
   ["Yangiliklar", "/#news"],
-  ["Profil", "/login"],
+  ["Profil", "/profile"],
 ] as const;
 
 export function SiteHeader() {

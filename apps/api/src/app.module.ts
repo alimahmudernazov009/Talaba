@@ -9,7 +9,9 @@ import { AuthModule } from './auth/auth.module';
 import { CertificatesModule } from './certificates/certificates.module';
 import { CoursesModule } from './courses/courses.module';
 import { NewsModule } from './news/news.module';
+import { PracticeModule } from './practice/practice.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { SearchModule } from './search/search.module';
 import { TestsModule } from './tests/tests.module';
 import { UsersModule } from './users/users.module';
 
@@ -20,9 +22,11 @@ import { UsersModule } from './users/users.module';
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     ScheduleModule.forRoot(),
     PrismaModule,
+    SearchModule,
     AuthModule,
     CoursesModule,
     TestsModule,
+    PracticeModule,
     CertificatesModule,
     UsersModule,
     NewsModule,

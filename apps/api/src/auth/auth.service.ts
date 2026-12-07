@@ -83,6 +83,11 @@ export class AuthService {
     ) {
       throw new UnauthorizedException('Elektron pochta yoki parol noto‘g‘ri');
     }
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: new Date() },
+      select: { id: true },
+    });
     return this.issueTokens({
       id: user.id,
       email: user.email,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SearchSection } from "@/components/search-section";
 import { SiteHeader } from "@/components/site-header";
 
 const sections = [
@@ -58,6 +59,8 @@ export default function HomePage() {
             <div><strong>24 soat</strong><span>qayta urinish oralig‘i</span></div>
           </div>
         </section>
+
+        <SearchSection />
 
         <section className="section page-width" id="sections">
           <div className="section-heading">

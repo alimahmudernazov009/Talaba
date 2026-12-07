@@ -1,9 +1,58 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async myProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        email: true,
+        username: true,
+        profile: {
+          select: {
+            fullName: true,
+            bio: true,
+            university: true,
+            faculty: true,
+            city: true,
+            githubUrl: true,
+            telegramUrl: true,
+            isPublic: true,
+          },
+        },
+      },
+    });
+    if (!user?.profile) throw new NotFoundException('Profil topilmadi');
+    return { email: user.email, username: user.username, ...user.profile };
+  }
+
+  async updateMyProfile(userId: string, data: UpdateProfileDto) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { email: true, username: true, profile: { select: { userId: true } } },
+    });
+    if (!user?.profile) throw new NotFoundException('Profil topilmadi');
+
+    const profile = await this.prisma.profile.update({
+      where: { userId },
+      data,
+      select: {
+        fullName: true,
+        bio: true,
+        university: true,
+        faculty: true,
+        city: true,
+        githubUrl: true,
+        telegramUrl: true,
+        isPublic: true,
+      },
+    });
+    return { email: user.email, username: user.username, ...profile };
+  }
 
   async profile(username: string) {
     const user = await this.findPublicUser(username);

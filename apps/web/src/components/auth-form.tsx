@@ -33,7 +33,11 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         : "Tizimga muvaffaqiyatli kirdingiz.");
       if (mode === "login") router.push("/courses");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Server bilan bog‘lanib bo‘lmadi.");
+      if (error instanceof TypeError) {
+        setMessage("API serveriga ulanib bo‘lmadi. Server ishlayotganini tekshiring.");
+      } else {
+        setMessage(error instanceof Error ? error.message : "Server bilan bog‘lanib bo‘lmadi.");
+      }
     } finally {
       setBusy(false);
     }

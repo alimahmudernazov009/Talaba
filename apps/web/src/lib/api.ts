@@ -1,5 +1,12 @@
-export const apiBase =
+const defaultApiBase =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+
+export const apiBase =
+  typeof window === "undefined"
+    ? defaultApiBase
+    : process.env.NODE_ENV !== "production"
+      ? "/api/v1"
+      : defaultApiBase;
 
 export async function apiRequest<T>(
   path: string,
